@@ -25,6 +25,10 @@ if(NOT NETDATA_RUNTIME_PREFIX STREQUAL "")
   string(REGEX REPLACE "/$" "" NETDATA_RUNTIME_PREFIX "${NETDATA_RUNTIME_PREFIX}")
 endif()
 
+set(BINDIR     "usr/sbin"            CACHE STRING "Specify the relative directory for executable files (bin)")
+set(LIBEXECDIR "usr/libexec/netdata" CACHE STRING "Specify the relative directory for internal executable files (libexec)")
+set(LIBDIR     "usr/lib/netdata"     CACHE STRING "Specify the relative directory for internal non-executable files (lib)")
+
 # Install layout: each Netdata-owned path is defined once here, as a *_DEST
 # (install-relative, for install(DESTINATION ...)) plus a *_DIR (runtime
 # absolute) derived from it, so the staged tree and the runtime paths cannot
@@ -40,9 +44,9 @@ endif()
 # re-exports them to its child plugins as NETDATA_*_DIR. BINDIR/NETDATA_BIN_DIR
 # are the same pairing for the daemon binary, with BINDIR set before
 # include(NetdataPlatform) because Windows overrides it.
-set(LIBEXEC_DEST "usr/libexec/netdata")
+set(LIBEXEC_DEST "${LIBEXECDIR}")
 set(PLUGINS_DEST "${LIBEXEC_DEST}/plugins.d")
-set(LIBDIR_DEST "usr/lib/netdata")
+set(LIBDIR_DEST "${LIBDIR}")
 set(LIBCONFIG_DEST "${LIBDIR_DEST}/conf.d")
 set(SYSTEM_DEST "${LIBDIR_DEST}/system")
 set(CONFIG_DEST "etc/netdata")

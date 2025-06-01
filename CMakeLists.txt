@@ -69,7 +69,6 @@ netdata_fixup_system_processor()
 # is the whole reason both sit here rather than further down: every declaration precedes
 # every read, so no consumer can depend on whether a value happened to reach the cache
 # via -D.
-set(BINDIR usr/sbin)
 set(NETDATA_RUNTIME_PREFIX "${CMAKE_INSTALL_PREFIX}")
 include(NetdataPlatform)
 include(NetdataOptions)
