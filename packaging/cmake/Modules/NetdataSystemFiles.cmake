@@ -793,6 +793,11 @@ if(ENABLE_DASHBOARD)
   include(NetdataDashboard)
   bundle_dashboard()
 
+  install(FILES
+          src/web/gui/ilove.html
+          COMPONENT dashboard
+          DESTINATION ${WEB_DEST})
+
   netdata_add_deb_copyright(dashboard netdata-dashboard)
 endif()
 
