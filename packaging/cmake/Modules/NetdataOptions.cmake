@@ -48,6 +48,12 @@ option(USE_LTO "Attempt to use LTO when building. Defaults to being enabled if s
 unset(_nd_hardening_default)
 unset(_nd_lto_default)
 
+if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+    option(ENABLE_UNWINDING "Enable extra compiler flags for better stack trace support" TRUE)
+else()
+    set(ENABLE_UNWINDING FALSE)
+endif()
+
 option(ENABLE_ADDRESS_SANITIZER "Build with address sanitizer enabled" False)
 mark_as_advanced(ENABLE_ADDRESS_SANITIZER)
 

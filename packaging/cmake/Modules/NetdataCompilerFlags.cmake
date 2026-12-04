@@ -201,6 +201,24 @@ if(NOT ${DISABLE_HARDENING})
   add_extra_compiler_flag("branch-protection" "-mbranch-protection=standard" HAVE_BRANCH_PROTECTION)
 endif()
 
+
+# Stack-trace flags for EVERY target, ours and bundled alike. Placed here -
+# before any bundled subproject exists - because add_compile_options sets a
+# directory property that reaches only targets created after the mutation.
+# The flags used to sit between the bundling calls, splitting the bundled
+# code into an instrumented half and an uninstrumented half by accident of
+# statement order; instrumenting everything was decided deliberately, on the
+# measurement that it costs zero bytes of shipped .text on the default build
+# and keeps a crash inside bundled code (sqlite above all) readable.
+if(ENABLE_UNWINDING)
+    # -fno-omit-frame-pointer = add frame pointers to all functions
+    # -funwind-tables = generate unwind tables for all functions
+    # -fasynchronous-unwind-tables = the unwind table generated is precise at instruction boundary, instead of function boundary
+    add_compile_options(-fno-omit-frame-pointer -funwind-tables -fasynchronous-unwind-tables)
+    add_link_options(-rdynamic)
+    message(STATUS "Added compiler and linker flags for better stack trace support")
+endif()
+
 foreach(FLAG function-sections data-sections)
   add_extra_compiler_flag("${FLAG}" "-f${FLAG}" HAVE_${FLAG})
 endforeach()

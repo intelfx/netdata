@@ -110,23 +110,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS On)
 
 include(NetdataCompilerFlags)
 
-# Stack-trace flags for EVERY target, ours and bundled alike. Placed here -
-# before any bundled subproject exists - because add_compile_options sets a
-# directory property that reaches only targets created after the mutation.
-# The flags used to sit between the bundling calls, splitting the bundled
-# code into an instrumented half and an uninstrumented half by accident of
-# statement order; instrumenting everything was decided deliberately, on the
-# measurement that it costs zero bytes of shipped .text on the default build
-# and keeps a crash inside bundled code (sqlite above all) readable.
-if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    # -fno-omit-frame-pointer = add frame pointers to all functions
-    # -funwind-tables = generate unwind tables for all functions
-    # -fasynchronous-unwind-tables = the unwind table generated is precise at instruction boundary, instead of function boundary
-    add_compile_options(-fno-omit-frame-pointer -funwind-tables -fasynchronous-unwind-tables)
-    add_link_options(-rdynamic)
-    message(STATUS "Added compiler and linker flags for better stack trace support")
-endif()
-
 if(OS_MACOS)
   enable_language(OBJC)
   if(OSLOG AND FOUNDATION)
