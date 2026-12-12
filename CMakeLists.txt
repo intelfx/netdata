@@ -74,10 +74,8 @@ include(NetdataPlatform)
 include(NetdataOptions)
 
 # Bundled subprojects read this as their default library type; netdata always
-# builds them static. It used to mirror STATIC_BUILD, which is the negation of
-# what the name means - a static build asked its subprojects for shared
-# libraries - and silently overrode the -DBUILD_SHARED_LIBS=Off the source
-# installer has passed since the inversion shipped.
+# builds them static. It does not affect how netdata itself is linked; that is
+# STATIC_BUILD.
 set(BUILD_SHARED_LIBS OFF)
 
 if(STATIC_BUILD)

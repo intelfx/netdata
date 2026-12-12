@@ -239,7 +239,7 @@ case "${PKG_TYPE}" in
         fi
 
         # BUILD_SHARED_LIBS is not passed: the top-level CMakeLists.txt
-        # overwrites it from STATIC_BUILD.
+        # forces it off.
 
         if [ "${is_suse}" = 1 ]; then
             # SUSE's %cmake passes the linker flags as cmake arguments

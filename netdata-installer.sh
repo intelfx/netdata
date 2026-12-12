@@ -854,9 +854,9 @@ if [ -n "${NETDATA_PREPARE_ONLY}" ]; then
     exit 0
 fi
 
-# Let cmake know we don't want to link shared libs
+# Let cmake know this is a static build
 if [ "${IS_NETDATA_STATIC_BINARY}" = "yes" ]; then
-    NETDATA_CMAKE_OPTIONS="${NETDATA_CMAKE_OPTIONS} -DBUILD_SHARED_LIBS=Off"
+    NETDATA_CMAKE_OPTIONS="${NETDATA_CMAKE_OPTIONS} -DSTATIC_BUILD=On"
 fi
 
 # shellcheck disable=SC2086
