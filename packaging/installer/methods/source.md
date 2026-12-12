@@ -117,18 +117,19 @@ a pre-built copy of the required code, or build it locally.
 
 #### Installing the pre-built eBPF code
 
-We provide pre-built copies of the eBPF code for 64-bit x86 systems
-using glibc or musl. To use one of these:
+We provide pre-built copies of the eBPF code for 64-bit x86 systems.
+To use them:
 
 1. Verify the release version that Netdata expects to be used by checking
-    the contents of `packaging/ebpf.version` in your Netdata sources.
+    the `URL` in `packaging/cmake/Modules/NetdataEBPFLegacy.cmake` in your
+    Netdata sources.
 2. Go to <https://github.com/netdata/kernel-collector/releases>, select the
-    required release, and download the `netdata-kernel-collector-*.tar.xz`
-    file for the libc variant your system uses (either rmusl or glibc).
+    required release, and download the `netdata-kernel-collector-static-*.tar.xz`
+    file. The libc in the archive names does not refer to your system, and
+    the `static` archive is the only one that supports every kernel.
 3. Extract the contents of the archive to a temporary location, and then
-    copy all of the `.o` and `.so.*` files and the contents of the `library/`
-    directory to `/usr/libexec/netdata/plugins.d` or the equivalent location
-    for your build of Netdata.
+    copy all of the `.o` files to `/usr/libexec/netdata/plugins.d/ebpf.d`
+    or the equivalent location for your build of Netdata.
 
 #### Building the eBPF code locally
 
