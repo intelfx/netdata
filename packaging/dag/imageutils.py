@@ -359,7 +359,6 @@ def static_build_netdata(
         .with_env_variable("PKG_CONFIG", " ".join(PKG_CONFIG))
         .with_env_variable("PKG_CONFIG_PATH", ":".join(PKG_CONFIG_PATH))
         .with_env_variable("CMAKE_FLAGS", " ".join(CMAKE_FLAGS))
-        .with_env_variable("EBPF_LIBC", "static")
         .with_env_variable("IS_NETDATA_STATIC_BINARY", "yes")
         .with_exec(NETDATA_INSTALLER_CMD)
     )

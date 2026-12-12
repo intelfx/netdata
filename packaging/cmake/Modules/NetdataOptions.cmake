@@ -110,7 +110,7 @@ cmake_dependent_option(ENABLE_CGROUPS_LOOKUP_TEST_CLIENT "Build cgroups.plugin C
 cmake_dependent_option(ENABLE_CGROUP_NAME "Build the cgroup-name helper" True "OS_LINUX;ENABLE_PLUGIN_GO" False)
 cmake_dependent_option(ENABLE_PLUGIN_DEBUGFS "Enable Linux DebugFS metric collection" ${DEFAULT_FEATURE_STATE} "OS_LINUX" False)
 # eBPF support is 64-bit only: the legacy BPF objects we ship are fetched with no
-# architecture dimension (see NetdataEBPFLegacy.cmake - only libc varies), 32-bit
+# architecture dimension (see NetdataEBPFLegacy.cmake), 32-bit
 # kernels provide no BTF to build CO-RE programs from, and the loaders share struct
 # layouts with the BPF side. On a 32-bit userland the plugin builds and installs but
 # cannot load a single program - it exits 1 and netdata disables it.

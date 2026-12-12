@@ -11,32 +11,12 @@ set(ebpf-legacy_BUILD_DIR "${CMAKE_BINARY_DIR}/ebpf-legacy-build")
 
 # Fetch the legacy eBPF code.
 function(netdata_fetch_legacy_ebpf_code)
-    netdata_identify_libc(_libc)
-
-    # The root file forces BUILD_SHARED_LIBS off, so every current build takes
-    # the static arm and its one libc-independent tarball; the glibc/musl arms
-    # stay for the day that changes.
-    if(DEFINED BUILD_SHARED_LIBS)
-        if(NOT BUILD_SHARED_LIBS)
-            set(need_static TRUE)
-        endif()
-    endif()
-
-    if(need_static)
-        set(_hash e25fe47729196089f450c481bfd38cfd8b3a3997f6b1f3a72b6b14cd6b134ce4)
-        set(_libc "static")
-    elseif(_libc STREQUAL "glibc")
-        set(_hash 7991d17f19fb2779906a4a1cbe1983a881ae989cbaf491c6e05b6a035d4e3635)
-    elseif(_libc STREQUAL "musl")
-        set(_hash 1244b369ed9d8f1cfacf6c6bdb73710e77bfbd4231afc4133698c3153260e619)
-    else()
-        message(FATAL_ERROR "Could not determine libc implementation, unable to install eBPF legacy code.")
-    endif()
-
+    # The libc in the archive names is that of the CI build image; the BPF objects do not depend on it.
+    # "static" is the only archive that covers every kernel (it adds the RHEL 7 objects to "musl").
     ExternalProject_Add(
         ebpf-code-legacy
-        URL https://github.com/netdata/kernel-collector/releases/download/v1.8.0.3/netdata-kernel-collector-${_libc}-v1.8.0.3.tar.xz
-        URL_HASH SHA256=${_hash}
+        URL https://github.com/netdata/kernel-collector/releases/download/v1.8.0.3/netdata-kernel-collector-static-v1.8.0.3.tar.xz
+        URL_HASH SHA256=e25fe47729196089f450c481bfd38cfd8b3a3997f6b1f3a72b6b14cd6b134ce4
         SOURCE_DIR "${ebpf-legacy_SOURCE_DIR}"
         CONFIGURE_COMMAND ""
         BUILD_COMMAND sh -c "mkdir -p ${ebpf-legacy_BUILD_DIR}/ebpf.d && mv ${ebpf-legacy_SOURCE_DIR}/*netdata_ebpf_*.o ${ebpf-legacy_BUILD_DIR}/ebpf.d"
